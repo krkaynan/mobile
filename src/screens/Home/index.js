@@ -1,3 +1,4 @@
+import React from "react";
 import {
   FlatList,
   Image,
@@ -19,8 +20,8 @@ export const Home = () => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Image source={PrimeVideoLogo} style={styles.primeLogoImg}></Image>
-        <Image source={AmazonLogo} style={styles.amazonLogoImg}></Image>
+        <Image source={PrimeVideoLogo} style={styles.primeLogoImg} />
+        <Image source={AmazonLogo} style={styles.amazonLogoImg} />
       </View>
 
       <View style={styles.category}>
@@ -45,30 +46,29 @@ export const Home = () => {
 
       <ScrollView>
         <TouchableOpacity style={styles.movieImageThumbnail}>
-          <Image source={MovieTheWheel}></Image>
+          <Image source={MovieTheWheel} />
         </TouchableOpacity>
 
         <Text style={styles.movieText}>Continue assistindo...</Text>
 
-        
         <FlatList
           data={MOVIESWATCHING}
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item) => String(item.id)}
           renderItem={({ item }) => (
-            <MoviesCard movieURL={item.moviesURL}></MoviesCard>
+            <MoviesCard movieURL={item.moviesURL} />
           )}
           horizontal
           showsHorizontalScrollIndicator={false}
           style={styles.contentList}
         />
-        
+
         <Text style={styles.movieText}>Filmes sobre crime</Text>
 
         <FlatList
           data={MOVIESCRIME}
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item) => String(item.id)}
           renderItem={({ item }) => (
-            <MoviesCard movieURL={item.moviesURL}></MoviesCard>
+            <MoviesCard movieURL={item.moviesURL} />
           )}
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -79,17 +79,29 @@ export const Home = () => {
 
         <FlatList
           data={MOVIESWATCH}
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item) => String(item.id)}
           renderItem={({ item }) => (
-            <MoviesCard movieURL={item.moviesURL}></MoviesCard>
+            <MoviesCard movieURL={item.moviesURL} />
           )}
           horizontal
           showsHorizontalScrollIndicator={false}
           style={styles.contentList}
         />
 
-
       </ScrollView>
+
+      {/* Rodapé com nome do usuário */}
+      <View
+        style={{
+          alignItems: "center",
+          paddingVertical: 12,
+          borderTopWidth: 0.5,
+          borderTopColor: "#e6e6e6",
+          backgroundColor: "transparent",
+        }}
+      >
+        <Text style={{ color: "#888", fontSize: 12 }}>Kaynan Raikkonen Martins Santos</Text>
+      </View>
     </View>
   );
 };
